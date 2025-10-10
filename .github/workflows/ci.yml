@@ -125,3 +125,39 @@ jobs:
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+
+  runtime_test:
+    name: Runtime Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Install Dependencies
+        timeout-minutes: ${{ fromJSON(env.STEP_TIMEOUT_MINUTES) }}
+        uses: "./.github/steps/install_dependencies"
+        with:
+          target-platform: "desktop"
+
+      - name: Build MyUnoApp.RuntimeTests.Host (Release)
+        run: dotnet build -c Release -f net9.0-desktop MyUnoApp.RuntimeTests.Host/MyUnoApp.RuntimeTests.Host.csproj
+
+      - name: Run Runtime Tests
+        env:
+          UNO_RUNTIME_TESTS_RUN_TESTS: '{}'
+          UNO_RUNTIME_TESTS_OUTPUT_PATH: TestResults.xml
+        run: xvfb-run -a -s '-screen 0 1280x1024x24' dotnet run --no-build -c Release -f net9.0-desktop --project MyUnoApp.RuntimeTests.Host/MyUnoApp.RuntimeTests.Host.csproj
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Runtime-Test-Results
+          path: |
+            TestResults.xml
+
+      - name: Upload Code Coverage
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
