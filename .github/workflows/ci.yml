@@ -26,6 +26,8 @@ jobs:
       - name: Install Dependencies
         timeout-minutes: ${{ fromJSON(env.STEP_TIMEOUT_MINUTES) }}
         uses: "./.github/steps/install_dependencies"
+        with:
+          target-platform: "desktop"
 
       # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
       - name: Setup MSBuild
@@ -46,6 +48,8 @@ jobs:
       - name: Install Dependencies
         timeout-minutes: ${{ fromJSON(env.STEP_TIMEOUT_MINUTES) }}
         uses: "./.github/steps/install_dependencies"
+        with:
+          target-platform: "desktop"
 
       # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
       - name: Setup MSBuild
@@ -58,3 +62,63 @@ jobs:
       - name: Run Unit Tests
         shell: pwsh
         run: dotnet test ./MyUnoApp.Tests/MyUnoApp.Tests.csproj --no-build -c Release --logger GitHubActions --blame-crash --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unit-Test-Results
+          path: |
+            MyUnoApp.Tests/TestResults/
+
+  ui_test:
+    name: UI Tests (${{ matrix.runs-on }})
+    runs-on: ${{ matrix.runs-on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runs-on:
+          - macos-latest
+          - ubuntu-latest
+          - windows-latest
+
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Install Dependencies
+        timeout-minutes: ${{ fromJSON(env.STEP_TIMEOUT_MINUTES) }}
+        uses: "./.github/steps/install_dependencies"
+        with:
+          target-platform: "webassembly"
+
+      - name: Build MyUnoApp (Release)
+        run: dotnet build -c Release -f net9.0-browserwasm -p IsUiAutomationMappingEnabled=True MyUnoApp/MyUnoApp.csproj
+
+      - name: Build MyUnoApp.UITests (Release)
+        run: dotnet build -c Release -f net9.0 MyUnoApp.UITests/MyUnoApp.UITests.csproj
+
+      - name: Run UI Tests
+        shell: pwsh
+        env:
+          UNO_UITEST_PLATFORM: Browser
+          UNO_UITEST_TARGETURI: "http://localhost:5000"
+          UNO_UITEST_CHROME_CONTAINER_MODE: true
+        run: |
+          $env:UNO_UITEST_DRIVER_PATH = $env:CHROMEWEBDRIVER
+          $server = Start-Process -FilePath dotnet -ArgumentList "run --no-build -c Release -f net9.0-browserwasm --project MyUnoApp/MyUnoApp.csproj --launch-profile ""MyUnoApp (WebAssembly)""" -PassThru
+          try {
+              dotnet test --no-build -c Release -f net9.0 -l GitHubActions -l trx MyUnoApp.UITests/MyUnoApp.UITests.csproj --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+          }
+          finally {
+              Stop-Process -Id $server.Id -Force
+          }
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: UI-Test-Results-${{ matrix.runs-on }}
+          path: |
+            MyUnoApp.UITests/TestResults/

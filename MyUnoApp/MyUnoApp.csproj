@@ -21,8 +21,9 @@
       UnoFeatures let's you quickly add and manage implicit package references based on the features you want to use.
       https://aka.platform.uno/singleproject-features
     -->
-    <UnoFeatures>
-      SkiaRenderer;
+    <UnoFeatures Condition="!$(TargetFramework.Contains('browserwasm'))">
+        SkiaRenderer;
+        $(UnoFeatures)
     </UnoFeatures>
   </PropertyGroup>
 

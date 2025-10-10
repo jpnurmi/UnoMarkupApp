@@ -27,7 +27,7 @@ runs:
     # Install Windows SDK
     - name: Install Windows SDK ${{ inputs.sdkVersion }}
       shell: pwsh
-      if: ${{ runner.os == 'Windows' }}
+      if: ${{ false && runner.os == 'Windows' }}
       run: .\.github\Install-WindowsSdkISO.ps1 ${{ inputs.sdkVersion }}
 
     # Run Uno.Check
