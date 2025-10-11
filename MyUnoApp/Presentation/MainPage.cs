@@ -28,4 +28,9 @@ public sealed partial class MainPage : Page
                                 .Command(() => vm.GoToSecond)
                                 ))));
     }
+
+    internal MainPage(MainViewModel viewModel) : this()
+    {
+        DataContext = viewModel;
+    }
 }

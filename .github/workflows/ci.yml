@@ -16,7 +16,7 @@ env:
 
 jobs:
   smoke_test:
-    name: Smoke Test (Debug Build of MyUnoApp)
+    name: Smoke Test
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v3
@@ -121,11 +121,6 @@ jobs:
           path: |
             MyUnoApp.UITests/TestResults/
 
-      - name: Upload Code Coverage
-        uses: codecov/codecov-action@v5
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-
   runtime_test:
     name: Runtime Tests
     runs-on: ubuntu-latest
@@ -146,8 +141,15 @@ jobs:
       - name: Run Runtime Tests
         env:
           UNO_RUNTIME_TESTS_RUN_TESTS: '{}'
-          UNO_RUNTIME_TESTS_OUTPUT_PATH: TestResults.xml
-        run: xvfb-run -a -s '-screen 0 1280x1024x24' dotnet run --no-build -c Release -f net9.0-desktop --project MyUnoApp.RuntimeTests.Host/MyUnoApp.RuntimeTests.Host.csproj
+          UNO_RUNTIME_TESTS_OUTPUT_PATH: MyUnoApp.RuntimeTests/TestResults/RuntimeTests.xml
+        run: |
+          dotnet tool restore && xvfb-run -a dotnet tool run coverlet -- \
+            MyUnoApp.RuntimeTests.Host/bin/Release/net9.0-desktop/MyUnoApp.RuntimeTests.Host.dll \
+            --target dotnet \
+            --targetargs MyUnoApp.RuntimeTests.Host/bin/Release/net9.0-desktop/MyUnoApp.RuntimeTests.Host.dll \
+            --output MyUnoApp.RuntimeTests/TestResults/ \
+            --format cobertura \
+            -v
 
       - name: Upload Test Results
         if: always()
@@ -155,7 +157,7 @@ jobs:
         with:
           name: Runtime-Test-Results
           path: |
-            TestResults.xml
+            MyUnoApp.RuntimeTests/TestResults
 
       - name: Upload Code Coverage
         uses: codecov/codecov-action@v5

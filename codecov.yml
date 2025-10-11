@@ -1,0 +1,8 @@
+codecov:
+  notify:
+    after_n_builds: 2
+comment: false
+ignore:
+  - "**/*Tests*"
+  - "**/Program.cs"
+  - "**/App.xaml.cs"

@@ -38,4 +38,7 @@
     <DefineConstants>$(DefineConstants);USE_UITESTS</DefineConstants>
   </PropertyGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="MyUnoApp.RuntimeTests" />
+  </ItemGroup>
 </Project>

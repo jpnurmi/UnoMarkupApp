@@ -16,5 +16,9 @@ public sealed partial class SecondPage : Page
                     .HorizontalAlignment(HorizontalAlignment.Center)
                     .VerticalAlignment(VerticalAlignment.Center))));
     }
-}
 
+    internal SecondPage(SecondViewModel viewModel) : this()
+    {
+        DataContext = viewModel;
+    }
+}
