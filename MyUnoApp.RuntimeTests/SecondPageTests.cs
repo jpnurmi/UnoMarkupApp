@@ -1,5 +1,3 @@
-using Uno.UI.Extensions;
-
 namespace MyUnoApp.RuntimeTests;
 
 [TestClass]
@@ -18,7 +16,7 @@ public class SecondPageTests
         UnitTestsUIContentHelper.EmbeddedTestRoot.SetContent(page);
 
         // Assert
-        var textBlock = page.FindFirstDescendant<object>(d => d is TextBlock block && block.Text == entity.Name);
+        var textBlock = page.FindFirstDescendant<TextBlock>(d => d.Text == entity.Name);
         Assert.IsNotNull(textBlock);
     }
 }

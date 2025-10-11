@@ -39,4 +39,33 @@ public class MainPageTests
                 )),
             Times.Once());
     }
+
+    [TestMethod]
+    public async Task Given_MainPage_When_TitleChanges_Then_TextBlockUpdates()
+    {
+        // Arrange
+        var navigatorMock = new Mock<INavigator>();
+        var mainViewModel = new MainViewModel(navigatorMock.Object)
+        {
+            Name = "Initial Title"
+        };
+
+        var mainPage = new MainPage(mainViewModel);
+        UnitTestsUIContentHelper.EmbeddedTestRoot.SetContent(mainPage);
+
+        // Act - Wait for the UI to render and bindings to update
+        await UnitTestsUIContentHelper.WaitForIdle();
+
+        // Assert - Initial state
+        var titleTextBlock = mainPage.FindFirstDescendant<TextBlock>(d => d.Text == "Initial Title");
+        Assert.IsNotNull(titleTextBlock, "TextBlock with name 'Title' not found.");
+        Assert.AreEqual("Initial Title", titleTextBlock.Text);
+
+        // Act - Change the ViewModel property
+        mainViewModel.Name = "Updated Title";
+        await UnitTestsUIContentHelper.WaitForIdle();
+
+        // Assert - Updated state
+        Assert.AreEqual("Updated Title", titleTextBlock.Text);
+    }
 }

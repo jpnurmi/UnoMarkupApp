@@ -6,4 +6,5 @@ global using Microsoft.VisualStudio.TestTools.UnitTesting;
 global using Moq;
 global using MyUnoApp.Models;
 global using MyUnoApp.Presentation;
+global using Uno.UI.Extensions;
 global using Uno.UI.RuntimeTests;
