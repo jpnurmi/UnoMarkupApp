@@ -11,7 +11,7 @@ public sealed partial class MainPage : Page
                 .RowDefinitions("Auto,*")
                 .Children(
                     new TextBlock()
-                        .Text(() => vm.Title)
+                        .Text(() => vm.Title ?? string.Empty)
                         .HorizontalAlignment(HorizontalAlignment.Center),
                     new StackPanel()
                         .Grid(row: 1)
