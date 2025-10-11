@@ -71,6 +71,11 @@ jobs:
           path: |
             MyUnoApp.Tests/TestResults/
 
+      - name: Upload Code Coverage
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+
   ui_test:
     name: UI Tests (${{ matrix.runs-on }})
     runs-on: ${{ matrix.runs-on }}
@@ -122,3 +127,8 @@ jobs:
           name: UI-Test-Results-${{ matrix.runs-on }}
           path: |
             MyUnoApp.UITests/TestResults/
+
+      - name: Upload Code Coverage
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
