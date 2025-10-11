@@ -149,6 +149,7 @@ jobs:
             --targetargs MyUnoApp.RuntimeTests.Host/bin/Release/net9.0-desktop/MyUnoApp.RuntimeTests.Host.dll \
             --output MyUnoApp.RuntimeTests/TestResults/ \
             --format cobertura \
+            --single-hit \
             -v
 
       - name: Upload Test Results
