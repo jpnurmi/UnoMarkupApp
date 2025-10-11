@@ -1,6 +1,7 @@
 global using System;
-global using CommunityToolkit.Mvvm.Input;
 global using Microsoft.UI.Xaml;
+global using Microsoft.UI.Xaml.Automation.Peers;
+global using Microsoft.UI.Xaml.Automation.Provider;
 global using Microsoft.UI.Xaml.Controls;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
 global using Moq;

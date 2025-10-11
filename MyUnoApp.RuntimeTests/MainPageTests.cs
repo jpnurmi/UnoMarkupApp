@@ -25,12 +25,18 @@ public class MainPageTests
             Name = "Test"
         };
 
-        UnitTestsUIContentHelper.EmbeddedTestRoot.SetContent(new MainPage(mainViewModel));
+        var mainPage = new MainPage(mainViewModel);
+        UnitTestsUIContentHelper.EmbeddedTestRoot.SetContent(mainPage);
+        var button = mainPage.FindFirstDescendant<Button>()?
+            .GetAutomationPeer()
+            .GetPattern(PatternInterface.Invoke) as IInvokeProvider;
 
         // Act
-        await (mainViewModel.GoToSecond as AsyncRelayCommand)!.ExecuteAsync(null);
+        button?.Invoke();
+        await UnitTestsUIContentHelper.WaitForIdle();
 
         // Assert
+        Assert.IsNotNull(button);
         navigatorMock.Verify(
             n => n.NavigateAsync(
                 It.Is<NavigationRequest>(req =>
