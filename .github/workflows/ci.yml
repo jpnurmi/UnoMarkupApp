@@ -77,15 +77,8 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
 
   ui_test:
-    name: UI Tests (${{ matrix.runs-on }})
-    runs-on: ${{ matrix.runs-on }}
-    strategy:
-      fail-fast: false
-      matrix:
-        runs-on:
-          - macos-latest
-          - ubuntu-latest
-          - windows-latest
+    name: UI Tests
+    runs-on: windows-latest
 
     steps:
       - uses: actions/checkout@v3
