@@ -24,6 +24,8 @@
     <UnoFeatures>
       CSharpMarkup;
       Hosting;
+      Mvvm;
+      Navigation;
     </UnoFeatures>
     <UnoFeatures Condition="!$(TargetFramework.Contains('browserwasm'))">
       SkiaRenderer;
