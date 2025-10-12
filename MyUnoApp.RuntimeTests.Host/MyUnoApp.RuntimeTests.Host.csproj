@@ -5,9 +5,9 @@
     <UnoSingleProject>true</UnoSingleProject>
 
     <!-- Display name -->
-    <ApplicationTitle>MyUnoApp Runtime Tests Host</ApplicationTitle>
+    <ApplicationTitle>UnoMarkupApp Runtime Tests Host</ApplicationTitle>
     <!-- App Identifier -->
-    <ApplicationId>com.companyname.myunoapp.runtimetests.host</ApplicationId>
+    <ApplicationId>com.companyname.UnoMarkupApp.runtimetests.host</ApplicationId>
     <!-- Versions -->
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
@@ -22,6 +22,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="../MyUnoApp.RuntimeTests/MyUnoApp.RuntimeTests.csproj" />
+    <ProjectReference Include="../UnoMarkupApp.RuntimeTests/UnoMarkupApp.RuntimeTests.csproj" />
   </ItemGroup>
 </Project>

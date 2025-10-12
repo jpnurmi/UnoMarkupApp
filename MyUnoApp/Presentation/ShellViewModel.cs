@@ -1,4 +1,4 @@
-namespace MyUnoApp.Presentation;
+namespace UnoMarkupApp.Presentation;
 
 public class ShellViewModel
 {

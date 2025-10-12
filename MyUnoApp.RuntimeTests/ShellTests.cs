@@ -1,4 +1,4 @@
-namespace MyUnoApp.RuntimeTests;
+namespace UnoMarkupApp.RuntimeTests;
 
 [TestClass]
 [RunsOnUIThread]

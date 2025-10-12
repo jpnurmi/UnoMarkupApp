@@ -6,16 +6,16 @@
     <UnoSingleProject>true</UnoSingleProject>
 
     <!-- Display name -->
-    <ApplicationTitle>MyUnoApp</ApplicationTitle>
+    <ApplicationTitle>UnoMarkupApp</ApplicationTitle>
     <!-- App Identifier -->
-    <ApplicationId>com.companyname.myunoapp</ApplicationId>
+    <ApplicationId>com.companyname.UnoMarkupApp</ApplicationId>
     <!-- Versions -->
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
     <!-- Package Publisher -->
-    <ApplicationPublisher>MyUnoApp</ApplicationPublisher>
+    <ApplicationPublisher>UnoMarkupApp</ApplicationPublisher>
     <!-- Package Description -->
-    <Description>MyUnoApp powered by Uno Platform.</Description>
+    <Description>UnoMarkupApp powered by Uno Platform.</Description>
 
     <!--
       UnoFeatures let's you quickly add and manage implicit package references based on the features you want to use.
@@ -39,7 +39,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="MyUnoApp.Tests" />
-    <InternalsVisibleTo Include="MyUnoApp.RuntimeTests" />
+    <InternalsVisibleTo Include="UnoMarkupApp.Tests" />
+    <InternalsVisibleTo Include="UnoMarkupApp.RuntimeTests" />
   </ItemGroup>
 </Project>

@@ -33,9 +33,9 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v1.3.1
 
-      - name: Build MyUnoApp (Debug)
+      - name: Build UnoMarkupApp (Debug)
         shell: pwsh
-        run: msbuild ./MyUnoApp/MyUnoApp.csproj /r
+        run: msbuild ./UnoMarkupApp/UnoMarkupApp.csproj /r
 
   unit_test:
     name: Unit Tests
@@ -55,13 +55,13 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v1.3.1
 
-      - name: Build MyUnoApp.Tests (Release)
+      - name: Build UnoMarkupApp.Tests (Release)
         shell: pwsh
-        run: msbuild ./MyUnoApp.Tests/MyUnoApp.Tests.csproj /p:Configuration=Release /p:OverrideTargetFramework=net9.0 /r
+        run: msbuild ./UnoMarkupApp.Tests/UnoMarkupApp.Tests.csproj /p:Configuration=Release /p:OverrideTargetFramework=net9.0 /r
 
       - name: Run Unit Tests
         shell: pwsh
-        run: dotnet test ./MyUnoApp.Tests/MyUnoApp.Tests.csproj --no-build -c Release --logger GitHubActions --blame-crash --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+        run: dotnet test ./UnoMarkupApp.Tests/UnoMarkupApp.Tests.csproj --no-build -c Release --logger GitHubActions --blame-crash --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
 
       - name: Upload Test Results
         if: always()
@@ -69,7 +69,7 @@ jobs:
         with:
           name: Unit-Test-Results
           path: |
-            MyUnoApp.Tests/TestResults/
+            UnoMarkupApp.Tests/TestResults/
 
       - name: Upload Code Coverage
         uses: codecov/codecov-action@v5
@@ -91,11 +91,11 @@ jobs:
         with:
           target-platform: "webassembly"
 
-      - name: Build MyUnoApp (Release)
-        run: dotnet build -c Release -f net9.0-browserwasm -p IsUiAutomationMappingEnabled=True MyUnoApp/MyUnoApp.csproj
+      - name: Build UnoMarkupApp (Release)
+        run: dotnet build -c Release -f net9.0-browserwasm -p IsUiAutomationMappingEnabled=True UnoMarkupApp/UnoMarkupApp.csproj
 
-      - name: Build MyUnoApp.UITests (Release)
-        run: dotnet build -c Release -f net9.0 MyUnoApp.UITests/MyUnoApp.UITests.csproj
+      - name: Build UnoMarkupApp.UITests (Release)
+        run: dotnet build -c Release -f net9.0 UnoMarkupApp.UITests/UnoMarkupApp.UITests.csproj
 
       - name: Run UI Tests
         shell: pwsh
@@ -105,9 +105,9 @@ jobs:
           UNO_UITEST_CHROME_CONTAINER_MODE: true
         run: |
           $env:UNO_UITEST_DRIVER_PATH = $env:CHROMEWEBDRIVER
-          $server = Start-Process -FilePath dotnet -ArgumentList "run --no-build -c Release -f net9.0-browserwasm --project MyUnoApp/MyUnoApp.csproj --launch-profile ""MyUnoApp (WebAssembly)""" -PassThru
+          $server = Start-Process -FilePath dotnet -ArgumentList "run --no-build -c Release -f net9.0-browserwasm --project UnoMarkupApp/UnoMarkupApp.csproj --launch-profile ""UnoMarkupApp (WebAssembly)""" -PassThru
           try {
-              dotnet test --no-build -c Release -f net9.0 -l GitHubActions -l trx MyUnoApp.UITests/MyUnoApp.UITests.csproj --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+              dotnet test --no-build -c Release -f net9.0 -l GitHubActions -l trx UnoMarkupApp.UITests/UnoMarkupApp.UITests.csproj --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
           }
           finally {
               Stop-Process -Id $server.Id -Force
@@ -119,7 +119,7 @@ jobs:
         with:
           name: UI-Test-Results-${{ matrix.runs-on }}
           path: |
-            MyUnoApp.UITests/TestResults/
+            UnoMarkupApp.UITests/TestResults/
 
   runtime_test:
     name: Runtime Tests
@@ -135,21 +135,21 @@ jobs:
         with:
           target-platform: "desktop"
 
-      - name: Build MyUnoApp.RuntimeTests.Host (Release)
-        run: dotnet build -c Release -f net9.0-desktop MyUnoApp.RuntimeTests.Host/MyUnoApp.RuntimeTests.Host.csproj
+      - name: Build UnoMarkupApp.RuntimeTests.Host (Release)
+        run: dotnet build -c Release -f net9.0-desktop UnoMarkupApp.RuntimeTests.Host/UnoMarkupApp.RuntimeTests.Host.csproj
 
       - name: Run Runtime Tests
         shell: pwsh
         env:
           UNO_RUNTIME_TESTS_RUN_TESTS: '{}'
-          UNO_RUNTIME_TESTS_OUTPUT_PATH: MyUnoApp.RuntimeTests/TestResults/RuntimeTests.xml
+          UNO_RUNTIME_TESTS_OUTPUT_PATH: UnoMarkupApp.RuntimeTests/TestResults/RuntimeTests.xml
         run: |
           dotnet tool restore
           dotnet tool run coverlet -- `
-            MyUnoApp.RuntimeTests.Host/bin/Release/net9.0-desktop/MyUnoApp.RuntimeTests.Host.dll `
+            UnoMarkupApp.RuntimeTests.Host/bin/Release/net9.0-desktop/UnoMarkupApp.RuntimeTests.Host.dll `
             --target dotnet `
-            --targetargs MyUnoApp.RuntimeTests.Host/bin/Release/net9.0-desktop/MyUnoApp.RuntimeTests.Host.dll `
-            --output MyUnoApp.RuntimeTests/TestResults/ `
+            --targetargs UnoMarkupApp.RuntimeTests.Host/bin/Release/net9.0-desktop/UnoMarkupApp.RuntimeTests.Host.dll `
+            --output UnoMarkupApp.RuntimeTests/TestResults/ `
             --format cobertura `
             --single-hit `
             -v
@@ -160,7 +160,7 @@ jobs:
         with:
           name: Runtime-Test-Results
           path: |
-            MyUnoApp.RuntimeTests/TestResults
+            UnoMarkupApp.RuntimeTests/TestResults
 
       - name: Upload Code Coverage
         uses: codecov/codecov-action@v5

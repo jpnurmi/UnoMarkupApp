@@ -20,6 +20,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\MyUnoApp\MyUnoApp.csproj" />
+    <ProjectReference Include="..\UnoMarkupApp\UnoMarkupApp.csproj" />
   </ItemGroup>
 </Project>

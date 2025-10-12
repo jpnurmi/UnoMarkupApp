@@ -1,14 +1,14 @@
 using Microsoft.Extensions.Logging;
 using Uno.UI.RuntimeTests;
 
-namespace MyUnoApp.RuntimeTests.Host;
+namespace UnoMarkupApp.RuntimeTests.Host;
 
 public partial class App : Application
 {
     public App()
     {
         this.InitializeComponent();
-        
+
         // Initialize logging for runtime tests
         InitializeLogging();
     }
@@ -20,7 +20,7 @@ public partial class App : Application
             new XamlControlsResources()));
 
         var window = new Window();
-        
+
 #if DEBUG
         window.UseStudio();
 #endif

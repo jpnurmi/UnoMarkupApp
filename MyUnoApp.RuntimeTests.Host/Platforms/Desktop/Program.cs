@@ -1,6 +1,6 @@
 using Uno.UI.Hosting;
 
-namespace MyUnoApp.RuntimeTests.Host;
+namespace UnoMarkupApp.RuntimeTests.Host;
 
 internal class Program
 {

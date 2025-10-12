@@ -1,4 +1,4 @@
-namespace MyUnoApp.Presentation;
+namespace UnoMarkupApp.Presentation;
 
 public partial class MainViewModel : ObservableObject
 {

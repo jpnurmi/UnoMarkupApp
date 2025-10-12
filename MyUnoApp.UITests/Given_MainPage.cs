@@ -1,4 +1,4 @@
-namespace MyUnoApp.UITests;
+namespace UnoMarkupApp.UITests;
 
 public class Given_MainPage : TestBase
 {

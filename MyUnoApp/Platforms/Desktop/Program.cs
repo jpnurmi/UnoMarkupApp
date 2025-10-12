@@ -1,6 +1,6 @@
 using Uno.UI.Hosting;
 
-namespace MyUnoApp;
+namespace UnoMarkupApp;
 
 internal class Program
 {

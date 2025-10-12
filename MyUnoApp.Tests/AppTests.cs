@@ -1,4 +1,4 @@
-namespace MyUnoApp.Tests;
+namespace UnoMarkupApp.Tests;
 
 public class AppTests
 {

@@ -12,17 +12,17 @@
       "type": "chrome",
       "request": "launch",
       "url": "http://localhost:5000",
-      "webRoot": "${workspaceFolder}/MyUnoApp",
+      "webRoot": "${workspaceFolder}/UnoMarkupApp",
       "inspectUri": "{wsProtocol}://{url.hostname}:{url.port}/_framework/debug/ws-proxy?browser={browserInspectUri}",
       "timeout": 30000,
       "preLaunchTask": "build-wasm",
       "server": {
         "runtimeExecutable": "dotnet",
         "program": "run",
-        "args": ["--no-build","-f","net9.0-browserwasm","--launch-profile", "MyUnoApp (WebAssembly)"],
+        "args": ["--no-build","-f","net9.0-browserwasm","--launch-profile", "UnoMarkupApp (WebAssembly)"],
         "outputCapture": "std",
         "timeout": 30000,
-        "cwd": "${workspaceFolder}/MyUnoApp"
+        "cwd": "${workspaceFolder}/UnoMarkupApp"
       }
     },
     {
@@ -33,17 +33,17 @@
       "type": "msedge",
       "request": "launch",
       "url": "http://localhost:5000",
-      "webRoot": "${workspaceFolder}/MyUnoApp",
+      "webRoot": "${workspaceFolder}/UnoMarkupApp",
       "inspectUri": "{wsProtocol}://{url.hostname}:{url.port}/_framework/debug/ws-proxy?browser={browserInspectUri}",
       "timeout": 30000,
       "preLaunchTask": "build-wasm",
       "server": {
         "runtimeExecutable": "dotnet",
         "program": "run",
-        "args": ["--no-build","-f","net9.0-browserwasm","--launch-profile", "MyUnoApp (WebAssembly)"],
+        "args": ["--no-build","-f","net9.0-browserwasm","--launch-profile", "UnoMarkupApp (WebAssembly)"],
         "outputCapture": "std",
         "timeout": 30000,
-        "cwd": "${workspaceFolder}/MyUnoApp"
+        "cwd": "${workspaceFolder}/UnoMarkupApp"
       }
     },
     {
@@ -55,13 +55,13 @@
       "request": "launch",
       "preLaunchTask": "build-desktop",
       // If you have changed target frameworks, make sure to update the program path.
-      "program": "${workspaceFolder}/MyUnoApp/bin/Debug/net9.0-desktop/MyUnoApp.dll",
+      "program": "${workspaceFolder}/UnoMarkupApp/bin/Debug/net9.0-desktop/UnoMarkupApp.dll",
       "args": [],
-      "launchSettingsProfile": "MyUnoApp (Desktop)",
+      "launchSettingsProfile": "UnoMarkupApp (Desktop)",
       "env": {
         "DOTNET_MODIFIABLE_ASSEMBLIES": "debug"
       },
-      "cwd": "${workspaceFolder}/MyUnoApp",
+      "cwd": "${workspaceFolder}/UnoMarkupApp",
       // For more information about the 'console' field, see https://aka.ms/VSCode-CS-LaunchJson-Console
       "console": "internalConsole",
       "stopAtEntry": false

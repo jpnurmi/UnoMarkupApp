@@ -1,6 +1,6 @@
 using Uno.Resizetizer;
 
-namespace MyUnoApp;
+namespace UnoMarkupApp;
 
 public partial class App : Application
 {
@@ -19,7 +19,7 @@ public partial class App : Application
     protected async override void OnLaunched(LaunchActivatedEventArgs args)
     {
         Resources.Build(r => _ = BuildResources(r));
-        var builder = this.CreateBuilder(args) .Configure(host => _ = ConfigureHost(host));
+        var builder = this.CreateBuilder(args).Configure(host => _ = ConfigureHost(host));
         MainWindow = builder.Window;
 
 #if DEBUG

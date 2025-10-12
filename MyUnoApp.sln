@@ -5,15 +5,15 @@ VisualStudioVersion = 17.2.32210.308
 MinimumVisualStudioVersion = 15.0.26124.0
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{296A4A8D-E089-49E6-91B0-1B77A8677EA5}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyUnoApp", "MyUnoApp\MyUnoApp.csproj", "{87B7F195-CC08-4667-A564-73325E517804}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnoMarkupApp", "UnoMarkupApp\UnoMarkupApp.csproj", "{87B7F195-CC08-4667-A564-73325E517804}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyUnoApp.Tests", "MyUnoApp.Tests\MyUnoApp.Tests.csproj", "{09ED6474-DCD0-46D3-A13D-12123163905D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnoMarkupApp.Tests", "UnoMarkupApp.Tests\UnoMarkupApp.Tests.csproj", "{09ED6474-DCD0-46D3-A13D-12123163905D}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyUnoApp.UITests", "MyUnoApp.UITests\MyUnoApp.UITests.csproj", "{79D43F97-4873-4583-ABF0-25A1BBA998B9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnoMarkupApp.UITests", "UnoMarkupApp.UITests\UnoMarkupApp.UITests.csproj", "{79D43F97-4873-4583-ABF0-25A1BBA998B9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyUnoApp.RuntimeTests", "MyUnoApp.RuntimeTests\MyUnoApp.RuntimeTests.csproj", "{FF0F7929-D1BC-475D-84D4-B92E4D6DDAD7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnoMarkupApp.RuntimeTests", "UnoMarkupApp.RuntimeTests\UnoMarkupApp.RuntimeTests.csproj", "{FF0F7929-D1BC-475D-84D4-B92E4D6DDAD7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyUnoApp.RuntimeTests.Host", "MyUnoApp.RuntimeTests.Host\MyUnoApp.RuntimeTests.Host.csproj", "{C543D477-A81D-4D93-97D7-8312BB77585A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnoMarkupApp.RuntimeTests.Host", "UnoMarkupApp.RuntimeTests.Host\UnoMarkupApp.RuntimeTests.Host.csproj", "{C543D477-A81D-4D93-97D7-8312BB77585A}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{BADA71DC-7FFD-4EDC-9F28-FB74AEADC713}"
 	ProjectSection(SolutionItems) = preProject

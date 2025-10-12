@@ -1,5 +1,5 @@
 
-namespace MyUnoApp.UITests;
+namespace UnoMarkupApp.UITests;
 
 public class TestBase
 {

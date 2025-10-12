@@ -9,7 +9,7 @@
   },
   "profiles": {
     // This profile is first in order for dotnet run to pick it up by default
-    "MyUnoApp (WebAssembly)": {
+    "UnoMarkupApp (WebAssembly)": {
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": true,
@@ -19,7 +19,7 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
-    "MyUnoApp (WebAssembly IIS Express)": {
+    "UnoMarkupApp (WebAssembly IIS Express)": {
       "commandName": "IISExpress",
       "launchBrowser": true,
       "inspectUri": "{wsProtocol}://{url.hostname}:{url.port}/_framework/debug/ws-proxy?browser={browserInspectUri}",
@@ -27,13 +27,13 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
-    "MyUnoApp (Desktop)": {
+    "UnoMarkupApp (Desktop)": {
       "commandName": "Project",
       "compatibleTargetFramework": "desktop"
     },
-    "MyUnoApp (Desktop WSL2)": {
+    "UnoMarkupApp (Desktop WSL2)": {
       "commandName": "WSL2",
-      "commandLineArgs": "{ProjectDir}/bin/Debug/net9.0-desktop/MyUnoApp.dll",
+      "commandLineArgs": "{ProjectDir}/bin/Debug/net9.0-desktop/UnoMarkupApp.dll",
       "distributionName": "",
       "compatibleTargetFramework": "desktop"
     }

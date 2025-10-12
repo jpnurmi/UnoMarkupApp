@@ -1,9 +1,9 @@
 {
   "background_color": "#ffffff",
-  "description": "MyUnoApp",
+  "description": "UnoMarkupApp",
   "display": "standalone",
-  "name": "MyUnoApp",
-  "short_name": "MyUnoApp",
+  "name": "UnoMarkupApp",
+  "short_name": "UnoMarkupApp",
   "start_url": "/index.html",
   "theme_color": "#ffffff",
   "scope": "/"
