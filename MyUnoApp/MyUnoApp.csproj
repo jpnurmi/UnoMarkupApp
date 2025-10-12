@@ -39,6 +39,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="MyUnoApp.Tests" />
     <InternalsVisibleTo Include="MyUnoApp.RuntimeTests" />
   </ItemGroup>
 </Project>
