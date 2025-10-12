@@ -15,7 +15,7 @@ public class AppTests
         Assert.That(host.Services.GetService<IRouteRegistry>(), Is.Not.Null);
         Assert.That(host.Services.GetService<NavigationConfiguration>(), Is.Not.Null);
     }
-    
+
     [Test]
     public void RegisterRoutes_RegistersExpectedRoutesAndViews()
     {

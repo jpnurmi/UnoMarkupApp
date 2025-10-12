@@ -18,11 +18,8 @@ public partial class App : Application
 
     protected async override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        // Load WinUI Resources
-        Resources.Build(r => r.Merged(
-            new XamlControlsResources()));
-        var builder = this.CreateBuilder(args)
-            .Configure(host => ConfigureHost(host));
+        Resources.Build(r => _ = BuildResources(r));
+        var builder = this.CreateBuilder(args) .Configure(host => _ = ConfigureHost(host));
         MainWindow = builder.Window;
 
 #if DEBUG
@@ -31,6 +28,12 @@ public partial class App : Application
         MainWindow.SetWindowIcon();
 
         Host = await builder.NavigateAsync<Shell>();
+    }
+
+    internal static ResourceDictionaryBuilder BuildResources(ResourceDictionaryBuilder resources)
+    {
+        // Load WinUI Resources
+        return resources.Merged(new XamlControlsResources());
     }
 
     internal static IHostBuilder ConfigureHost(IHostBuilder host)
