@@ -136,6 +136,10 @@ jobs:
         with:
           target-platform: "desktop"
 
+      - name: Install Coverlet Tool
+        shell: pwsh
+        run: dotnet tool restore
+
       - name: Build UnoMarkupApp.RuntimeTests.Host (Release)
         run: dotnet build -c Release -f net9.0-desktop UnoMarkupApp.RuntimeTests.Host/UnoMarkupApp.RuntimeTests.Host.csproj
 
@@ -145,7 +149,6 @@ jobs:
           UNO_RUNTIME_TESTS_RUN_TESTS: '{}'
           UNO_RUNTIME_TESTS_OUTPUT_PATH: UnoMarkupApp.RuntimeTests/TestResults/RuntimeTests.xml
         run: |
-          dotnet tool restore
           dotnet tool run coverlet -- `
             UnoMarkupApp.RuntimeTests.Host/bin/Release/net9.0-desktop/UnoMarkupApp.RuntimeTests.Host.dll `
             --target dotnet `
@@ -155,6 +158,14 @@ jobs:
             --single-hit `
             -v
 
+      - name: Process Test Results
+        if: always()
+        shell: pwsh
+        run: |
+          $filePath = 'UnoMarkupApp.RuntimeTests/TestResults/RuntimeTests.xml'
+          $content = Get-Content -Path $filePath -Raw
+          $content -replace 'encoding="utf-16"', 'encoding="utf-8"' | Set-Content -Path $filePath -Encoding utf8 -NoNewline
+
       - name: Upload Test Results
         if: always()
         uses: actions/upload-artifact@v4
@@ -162,6 +173,14 @@ jobs:
           name: Runtime-Test-Results
           path: |
             UnoMarkupApp.RuntimeTests/TestResults
+
+      - name: Report Test Results
+        uses: dorny/test-reporter@v2
+        if: ${{ !cancelled() }}
+        with:
+          name: Runtime Tests
+          path: UnoMarkupApp.RuntimeTests/TestResults/RuntimeTests.xml
+          reporter: dotnet-nunit
 
       - name: Upload Code Coverage
         uses: codecov/codecov-action@v5
