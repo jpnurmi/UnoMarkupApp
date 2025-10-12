@@ -12,7 +12,7 @@ public sealed partial class SecondPage : Page
                     .Text("Second Page")
                     .HorizontalAlignment(HorizontalAlignment.Center),
                 new TextBlock()
-                    .Text(x => x.Binding(() => vm.Entity.Name))
+                    .Text(() => vm.Entity.Name)
                     .HorizontalAlignment(HorizontalAlignment.Center)
                     .VerticalAlignment(VerticalAlignment.Center))));
     }

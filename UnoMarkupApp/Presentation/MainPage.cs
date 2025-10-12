@@ -11,7 +11,7 @@ public sealed partial class MainPage : Page
                 .RowDefinitions("Auto,*")
                 .Children(
                     new TextBlock()
-                        .Text(x => x.Binding(() => vm.Title))
+                        .Text(() => vm.Title)
                         .HorizontalAlignment(HorizontalAlignment.Center),
                     new StackPanel()
                         .Grid(row: 1)
@@ -25,7 +25,7 @@ public sealed partial class MainPage : Page
                             new Button()
                                 .Content("Go to Second Page")
                                 .AutomationProperties(automationId: "SecondPageButton")
-                                .Command(x => x.Binding(() => vm.GoToSecond))
+                                .Command(() => vm.GoToSecond)
                                 ))));
     }
 
