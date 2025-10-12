@@ -1,0 +1,27 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net9.0-desktop</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+
+    <!-- Display name -->
+    <ApplicationTitle>UnoMarkupApp Runtime Tests Host</ApplicationTitle>
+    <!-- App Identifier -->
+    <ApplicationId>com.companyname.UnoMarkupApp.runtimetests.host</ApplicationId>
+    <!-- Versions -->
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+
+    <UnoFeatures>
+      CSharpMarkup;
+      SkiaRenderer;
+    </UnoFeatures>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../UnoMarkupApp.RuntimeTests/UnoMarkupApp.RuntimeTests.csproj" />
+  </ItemGroup>
+</Project>

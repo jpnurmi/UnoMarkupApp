@@ -1,0 +1,10 @@
+{
+  "background_color": "#ffffff",
+  "description": "UnoMarkupApp",
+  "display": "standalone",
+  "name": "UnoMarkupApp",
+  "short_name": "UnoMarkupApp",
+  "start_url": "/index.html",
+  "theme_color": "#ffffff",
+  "scope": "/"
+}

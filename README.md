@@ -1,7 +1,7 @@
-# MyUnoApp
+# UnoMarkupApp
 
-[![CI](https://github.com/jpnurmi/MyUnoApp/actions/workflows/ci.yml/badge.svg)](https://github.com/jpnurmi/MyUnoApp/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/jpnurmi/MyUnoApp/graph/badge.svg?token=DElqCDr5UM)](https://codecov.io/gh/jpnurmi/MyUnoApp)
+[![CI](https://github.com/jpnurmi/UnoMarkupApp/actions/workflows/ci.yml/badge.svg)](https://github.com/jpnurmi/UnoMarkupApp/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/jpnurmi/UnoMarkupApp/graph/badge.svg?token=DElqCDr5UM)](https://codecov.io/gh/jpnurmi/UnoMarkupApp)
 
 [Uno Platform C# Markup](https://platform.uno/c-markup/) template app for setting up GitHub Actions CI
 for unit, runtime, and UI tests with highest possible code coverage.
