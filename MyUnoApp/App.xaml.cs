@@ -22,18 +22,7 @@ public partial class App : Application
         Resources.Build(r => r.Merged(
             new XamlControlsResources()));
         var builder = this.CreateBuilder(args)
-            .Configure(host => host
-#if DEBUG
-                // Switch to Development environment when running in DEBUG
-                .UseEnvironment(Environments.Development)
-#endif
-                .ConfigureServices((context, services) =>
-                {
-                    // TODO: Register your services
-                    //services.AddSingleton<IMyService, MyService>();
-                })
-                .UseNavigation(RegisterRoutes)
-            );
+            .Configure(host => ConfigureHost(host));
         MainWindow = builder.Window;
 
 #if DEBUG
@@ -44,7 +33,22 @@ public partial class App : Application
         Host = await builder.NavigateAsync<Shell>();
     }
 
-    private static void RegisterRoutes(IViewRegistry views, IRouteRegistry routes)
+    internal static IHostBuilder ConfigureHost(IHostBuilder host)
+    {
+        return host
+#if DEBUG
+            // Switch to Development environment when running in DEBUG
+            .UseEnvironment(Environments.Development)
+#endif
+            .ConfigureServices((context, services) =>
+            {
+                // TODO: Register your services
+                //services.AddSingleton<IMyService, MyService>();
+            })
+            .UseNavigation(RegisterRoutes);
+    }
+
+    internal static void RegisterRoutes(IViewRegistry views, IRouteRegistry routes)
     {
         views.Register(
             new ViewMap(ViewModel: typeof(ShellViewModel)),

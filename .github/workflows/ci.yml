@@ -16,7 +16,7 @@ env:
 
 jobs:
   smoke_test:
-    name: Smoke Test (Debug Build of MyUnoApp)
+    name: Smoke Test
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v3
@@ -120,6 +120,47 @@ jobs:
           name: UI-Test-Results-${{ matrix.runs-on }}
           path: |
             MyUnoApp.UITests/TestResults/
+
+  runtime_test:
+    name: Runtime Tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Install Dependencies
+        timeout-minutes: ${{ fromJSON(env.STEP_TIMEOUT_MINUTES) }}
+        uses: "./.github/steps/install_dependencies"
+        with:
+          target-platform: "desktop"
+
+      - name: Build MyUnoApp.RuntimeTests.Host (Release)
+        run: dotnet build -c Release -f net9.0-desktop MyUnoApp.RuntimeTests.Host/MyUnoApp.RuntimeTests.Host.csproj
+
+      - name: Run Runtime Tests
+        shell: pwsh
+        env:
+          UNO_RUNTIME_TESTS_RUN_TESTS: '{}'
+          UNO_RUNTIME_TESTS_OUTPUT_PATH: MyUnoApp.RuntimeTests/TestResults/RuntimeTests.xml
+        run: |
+          dotnet tool restore
+          dotnet tool run coverlet -- `
+            MyUnoApp.RuntimeTests.Host/bin/Release/net9.0-desktop/MyUnoApp.RuntimeTests.Host.dll `
+            --target dotnet `
+            --targetargs MyUnoApp.RuntimeTests.Host/bin/Release/net9.0-desktop/MyUnoApp.RuntimeTests.Host.dll `
+            --output MyUnoApp.RuntimeTests/TestResults/ `
+            --format cobertura `
+            --single-hit `
+            -v
+
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Runtime-Test-Results
+          path: |
+            MyUnoApp.RuntimeTests/TestResults
 
       - name: Upload Code Coverage
         uses: codecov/codecov-action@v5
