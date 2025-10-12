@@ -1,5 +1,3 @@
 comment: false
 ignore:
-  - "**/*Tests*"
-  - "**/Program.cs"
-  - "**/App.xaml.cs"
+  - "MyUnoApp.*Tests*"
